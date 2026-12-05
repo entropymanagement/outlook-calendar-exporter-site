@@ -3,40 +3,521 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — Outlook Calendar Exporter</title>
+  <title>Privacy Policy | Outlook Calendar Exporter — Entropy Management</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1e293b; }
-    h1 { color: #0078d4; }
-    h2 { margin-top: 28px; color: #0f172a; }
-    .note { background: #f1f5f9; padding: 12px 16px; border-radius: 6px; }
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f9fc;
+      --surface-border: #e2e8f0;
+      --text: #1a202c;
+      --text-muted: #4a5568;
+      --accent: #0078d4;
+      --accent-dark: #005a9e;
+      --accent-soft: #eff6ff;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Brand Bar */
+    .topbar {
+      border-bottom: 1px solid var(--surface-border);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .topbar-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(180deg, #f0f6fc 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--surface-border);
+      padding: 52px 24px 44px;
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+    }
+    .effective-date {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+    }
+    .hero-lead {
+      max-width: 740px;
+      font-size: 17px;
+      color: #334155;
+      margin: 0;
+    }
+
+    /* Main 2-Column Layout */
+    .layout {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 44px 24px 72px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar TOC */
+    .toc {
+      position: sticky;
+      top: 80px;
+      font-size: 14px;
+    }
+    .toc-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin: 0 0 12px;
+    }
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 2px solid var(--surface-border);
+    }
+    .toc li { margin: 0; }
+    .toc a {
+      display: block;
+      padding: 6px 0 6px 14px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s, border-color 0.15s;
+      margin-left: -2px;
+      border-left: 2px solid transparent;
+    }
+    .toc a:hover {
+      color: var(--accent);
+      border-left-color: var(--accent);
+    }
+
+    /* Content Column */
+    .content section {
+      margin-bottom: 44px;
+      scroll-margin-top: 84px;
+    }
+    .content h2 {
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: #0f172a;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+    .content h3 {
+      font-size: 17px;
+      color: #0f172a;
+      margin: 22px 0 8px;
+    }
+    .content p {
+      margin: 0 0 14px;
+      color: #2d3748;
+    }
+    .content ul {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+    .content li {
+      margin-bottom: 8px;
+      color: #2d3748;
+    }
+    .content a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .content a:hover {
+      text-decoration: underline;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    /* Summary Card (1Password-style Q&A Overview) */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 44px;
+    }
+    .summary-card h2 {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 6px;
+      font-size: 22px;
+    }
+    .summary-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 28px;
+    }
+    .summary-item h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: #0f172a;
+    }
+    .summary-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Highlight Callout */
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 18px 0 22px;
+      font-size: 15px;
+      color: #1e3a5f;
+    }
+
+    /* Change Log Table */
+    .changelog-entry {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--surface-border);
+    }
+    .changelog-entry:last-child { border-bottom: none; }
+    .changelog-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--surface-border);
+      background: var(--surface);
+      padding: 28px 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-top: 28px;
+      }
+      .toc {
+        position: static;
+        background: var(--surface);
+        border: 1px solid var(--surface-border);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>Privacy Policy — Outlook Calendar Exporter</h1>
-  <p><strong>Effective Date:</strong> 12/5/2026 </p>
-  <p><strong>Publisher:</strong> Entropy Management (support@entropymanagement.com)</p>
 
-  <div class="note">
-    <strong>Plain-English Summary:</strong> Your calendar data never leaves your browser. Outlook Calendar Exporter connects directly from your browser to Microsoft Graph and saves your exported file directly to your computer.
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">E</span>
+        <span>Entropy Management</span>
+      </a>
+      <span class="topbar-meta">Outlook Calendar Exporter &middot; Legal</span>
+    </div>
+  </header>
+
+  <div id="top" class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Privacy Policy</span>
+      <h1>Notice of Privacy Practices</h1>
+      <p class="effective-date">Effective December 5, 2026</p>
+      <p class="hero-lead">
+        Entropy Management is committed to protecting your privacy. This Privacy Notice explains what information
+        <strong>Outlook Calendar Exporter</strong> (for Chrome, Edge, iOS, and Android) accesses, how it is processed
+        exclusively on your device, your rights and choices, and how to contact us.
+      </p>
+    </div>
   </div>
 
-  <h2>1. Data We Access</h2>
-  <p>When you sign in with Microsoft, the extension requests read-only delegated permissions (<code>Calendars.Read</code> and <code>User.Read</code>) from Microsoft Graph solely to display your calendar list and export calendar events for the date range you choose.</p>
+  <main class="layout">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ul>
+        <li><a href="#summary">Privacy Notice Summary</a></li>
+        <li><a href="#who-we-are">Who We Are</a></li>
+        <li><a href="#data-accessed">Information We Access</a></li>
+        <li><a href="#how-processed">How Your Data Is Processed</a></li>
+        <li><a href="#payments">Payments &amp; Licensing</a></li>
+        <li><a href="#limited-use">Limited Use &amp; Sharing</a></li>
+        <li><a href="#retention">Retention &amp; Deletion</a></li>
+        <li><a href="#rights">Your Rights &amp; Choices</a></li>
+        <li><a href="#children">Children's Privacy</a></li>
+        <li><a href="#updates">Updates &amp; Change Log</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </nav>
 
-  <h2>2. How Your Data Is Processed</h2>
-  <ul>
-    <li>All calendar event data is fetched directly from Microsoft Graph inside your local browser session and converted locally into an Excel (<code>.xlsx</code>) or CSV (<code>.csv</code>) file on your device.</li>
-    <li>We do <strong>not</strong> operate a server that receives, stores, logs, sells, or shares your calendar events, contacts, or Microsoft access tokens.</li>
-    <li>Authentication tokens are stored locally in your browser's extension storage and cleared when you click Sign Out.</li>
-  </ul>
+    <article class="content">
 
-  <h2>3. Payments &amp; Licensing</h2>
-  <p>Optional paid upgrades ($4.99 one-time unlock after 1 free export) are processed externally by ExtensionPay and Stripe. We do not see or store your credit card details. Only your payment status and purchase email (handled by ExtensionPay/Stripe) are used to unlock unlimited exports.</p>
+      <section id="summary" class="summary-card">
+        <h2>Privacy Notice Summary</h2>
+        <p class="summary-subtitle">A plain-English overview of how Outlook Calendar Exporter handles your data. Scroll down for the full notice.</p>
 
-  <h2>4. Limited Use Disclosure</h2>
-  <p>The use of information received from Microsoft Graph APIs adheres strictly to single-purpose, user-initiated calendar export functionality and is never transferred to third parties, used for advertising, or used to train AI models.</p>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <h3>What data does the app access?</h3>
+            <p>Read-only access to your Microsoft calendars and basic account email via Microsoft Graph (<code>Calendars.Read</code> and <code>User.Read</code>), only when you sign in and click Export.</p>
+          </div>
+          <div class="summary-item">
+            <h3>Does my calendar data go to your servers?</h3>
+            <p><strong>No.</strong> All calendar events are fetched directly from Microsoft Graph to your device and exported locally to <code>.xlsx</code> or <code>.csv</code>. We never see, store, or transmit your calendar data.</p>
+          </div>
+          <div class="summary-item">
+            <h3>How are payments handled?</h3>
+            <p>Optional paid upgrades are processed externally by Stripe via ExtensionPay (browser extension) or Apple App Store / Google Play (mobile apps). We never see or store your card details.</p>
+          </div>
+          <div class="summary-item">
+            <h3>What are your rights &amp; choices?</h3>
+            <p>You can sign out, uninstall, or revoke Microsoft app permissions at any time, and email <a href="mailto:support@entropymanagement.com">support@entropymanagement.com</a> for any privacy or refund request.</p>
+          </div>
+        </div>
+      </section>
 
-  <h2>5. Contact</h2>
-  <p>Questions or refund requests? Contact us at <strong>support@entropymanagement.com</strong>.</p>
+      <section id="who-we-are">
+        <h2>1. Who We Are</h2>
+        <p>
+          <strong>Outlook Calendar Exporter</strong> is developed and published by <strong>Entropy Management</strong>
+          (“we,” “us,” or “our”). This Privacy Notice applies to our browser extension for Google Chrome and Microsoft Edge,
+          our mobile apps for iOS and Android, and this website.
+        </p>
+        <p>
+          This notice does not apply to third-party services you interact with independently, such as Microsoft 365 / Outlook,
+          Google, Apple, Stripe, or ExtensionPay, each of which is governed by its own privacy policy.
+        </p>
+      </section>
+
+      <section id="data-accessed">
+        <h2>2. Information We Access</h2>
+        <div class="callout">
+          <strong>Zero-Server Architecture:</strong> We do not operate a backend server that collects, logs, or stores your calendar events, contacts, or Microsoft tokens.
+        </div>
+
+        <h3>Calendar &amp; Microsoft Account Data (On-Device Only)</h3>
+        <p>When you choose to sign in with Microsoft, our app requests minimal, read-only delegated permissions from Microsoft Graph:</p>
+        <ul>
+          <li><code>Calendars.Read</code> — Used strictly to list your calendars and fetch events for the date range you choose so they can be exported to an Excel (<code>.xlsx</code>) or CSV (<code>.csv</code>) file on your device.</li>
+          <li><code>User.Read</code> — Used solely to display your signed-in email address inside the app so you know which Microsoft account is connected.</li>
+          <li><code>offline_access</code> — Used to keep you signed in locally via standard OAuth 2.0 refresh tokens stored only in your browser or device's secure storage.</li>
+        </ul>
+
+        <h3>Support Communications</h3>
+        <p>
+          If you email us at <a href="mailto:support@entropymanagement.com">support@entropymanagement.com</a> for customer support
+          or refund assistance, we receive your email address and whatever message or diagnostic details you choose to share so we
+          can reply and resolve your request.
+        </p>
+
+        <h3>No Cookies, Ads, or Analytics Tracking</h3>
+        <p>
+          Outlook Calendar Exporter does <strong>not</strong> use advertising trackers, third-party analytics SDKs, or behavioral
+          profiling cookies.
+        </p>
+      </section>
+
+      <section id="how-processed">
+        <h2>3. How Your Data Is Processed &amp; Protected</h2>
+        <ul>
+          <li><strong>Direct-to-Device Processing:</strong> Your browser or mobile device communicates directly with Microsoft's official endpoints (<code>login.microsoftonline.com</code> and <code>graph.microsoft.com</code>) over HTTPS using OAuth 2.0 with PKCE.</li>
+          <li><strong>Local File Creation:</strong> Your exported <code>.xlsx</code> or <code>.csv</code> file is generated locally on your computer or phone. On mobile, sharing the file uses your device's native system Share Sheet under your direct control.</li>
+          <li><strong>Local Token Storage:</strong> Authentication tokens are stored solely in your browser's local extension storage (Chrome/Edge) or your device's encrypted Keychain/Keystore (iOS/Android).</li>
+        </ul>
+      </section>
+
+      <section id="payments">
+        <h2>4. Payments &amp; Licensing</h2>
+        <p>
+          Outlook Calendar Exporter includes 1 free full export so you can verify it works with your account before paying.
+          Optional one-time upgrades to unlock unlimited exports are handled entirely by established PCI-compliant payment providers:
+        </p>
+        <ul>
+          <li><strong>Chrome &amp; Edge Extension ($4.99 one-time):</strong> Processed externally by <strong>ExtensionPay</strong> and <strong>Stripe</strong>. Only your payment status and purchase email (managed by ExtensionPay/Stripe) are used to unlock unlimited exports.</li>
+          <li><strong>iOS &amp; Android Apps ($9.99 one-time):</strong> Processed natively via <strong>Apple In-App Purchase</strong> (App Store) or <strong>Google Play Billing</strong>.</li>
+        </ul>
+        <p>
+          We never receive, see, or store your full credit card number. Where required by law, payment processors and Entropy Management
+          may retain standard transaction and tax records related to purchases or refunds.
+        </p>
+      </section>
+
+      <section id="limited-use">
+        <h2>5. Limited Use &amp; How Information Is Shared</h2>
+        <p>
+          We do <strong>not</strong> sell, rent, or trade your personal information or calendar data. Information accessed via
+          Microsoft Graph APIs is strictly limited to providing user-initiated calendar export functionality and is never:
+        </p>
+        <ul>
+          <li>Transferred to our own servers or third parties (other than Microsoft's APIs as required to fetch your calendar);</li>
+          <li>Used for targeted advertising, creditworthiness, or data brokering; or</li>
+          <li>Used to train generalized AI or machine-learning models.</li>
+        </ul>
+        <p>
+          We may disclose support or billing records only if required to comply with applicable law, respond to valid legal process,
+          or fulfill tax and accounting obligations.
+        </p>
+      </section>
+
+      <section id="retention">
+        <h2>6. Retention &amp; Deletion</h2>
+        <ul>
+          <li><strong>Calendar Data:</strong> Never retained by us. Exported files remain solely where you save or share them on your own device.</li>
+          <li><strong>Authentication Tokens:</strong> Removed immediately when you click <strong>Sign Out</strong> inside the app or uninstall the extension/app.</li>
+          <li><strong>Support Emails &amp; Billing Records:</strong> Support emails are retained only as long as needed to resolve your inquiry (or deleted sooner upon request). Payment records are retained as required by applicable tax and accounting laws.</li>
+        </ul>
+      </section>
+
+      <section id="rights">
+        <h2>7. Your Rights &amp; Choices</h2>
+        <p>Depending on where you live (including the US, EU/EEA, UK, and Canada), you have the right to control your personal information:</p>
+        <ul>
+          <li><strong>Revoke Microsoft Access Anytime:</strong> You can revoke Outlook Calendar Exporter's read-only permission at any time from your Microsoft account permissions page (<code>myapps.microsoft.com</code> for Microsoft 365 work accounts or <code>account.live.com/consent/Manage</code> for personal Outlook accounts).</li>
+          <li><strong>Access, Correct, or Delete Support Data:</strong> Contact <a href="mailto:support@entropymanagement.com">support@entropymanagement.com</a> to request access to or permanent deletion of any support emails you have sent us.</li>
+          <li><strong>Organization-Managed Accounts:</strong> If you use Outlook Calendar Exporter with a Microsoft 365 account managed by your employer, your organization's IT administrator controls app access and data policies for that account.</li>
+        </ul>
+      </section>
+
+      <section id="children">
+        <h2>8. Children's Privacy</h2>
+        <p>
+          Outlook Calendar Exporter is a productivity utility intended for adults and business users and is not directed to children
+          under the age of 13 (or under 16 in the EEA/UK). We do not knowingly collect personal information from children.
+        </p>
+      </section>
+
+      <section id="updates">
+        <h2>9. Updates &amp; Change Log</h2>
+        <p>
+          We may update this Privacy Notice from time to time as we add features or launch on new platforms. Any changes will be
+          posted on this page with an updated effective date and summary below.
+        </p>
+        <div class="changelog-entry">
+          <div class="changelog-date">2026-12-05</div>
+          <p style="margin:0;">Initial publication of the Privacy Notice for Outlook Calendar Exporter (Chrome, Edge, iOS, and Android) with plain-English summary, zero-server disclosure, payment details, and user rights.</p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>10. Contact Us</h2>
+        <p>
+          If you have any questions about this Privacy Notice, want to exercise your privacy rights, or need help with a refund,
+          contact us at:
+        </p>
+        <p>
+          <strong>Entropy Management</strong><br />
+          Email: <a href="mailto:support@entropymanagement.com">support@entropymanagement.com</a>
+        </p>
+      </section>
+
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 Entropy Management. All rights reserved.</span>
+      <span>Outlook Calendar Exporter &middot; <a href="mailto:support@entropymanagement.com" style="color:inherit;">support@entropymanagement.com</a></span>
+    </div>
+  </footer>
+
 </body>
 </html>
