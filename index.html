@@ -270,6 +270,41 @@
       margin-bottom: 4px;
     }
 
+    
+    /* IT Admin Spec Table & Consent Button */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 14px;
+    }
+    .spec-table th, .spec-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--surface-border);
+      vertical-align: top;
+    }
+    .spec-table th {
+      width: 34%;
+      color: #0f172a;
+      font-weight: 600;
+      background: var(--surface);
+    }
+    .cta-btn {
+      display: inline-block;
+      margin: 6px 0 12px;
+      padding: 11px 18px;
+      background: var(--accent);
+      color: #ffffff !important;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none !important;
+    }
+    .cta-btn:hover {
+      background: var(--accent-dark);
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--surface-border);
@@ -344,6 +379,7 @@
         <li><a href="#retention">Retention &amp; Deletion</a></li>
         <li><a href="#rights">Your Rights &amp; Choices</a></li>
         <li><a href="#children">Children's Privacy</a></li>
+        <li><a href="#it-admins">For IT Admins (Microsoft 365)</a></li>
         <li><a href="#updates">Updates &amp; Change Log</a></li>
         <li><a href="#contact">Contact Us</a></li>
       </ul>
@@ -485,20 +521,67 @@
         </p>
       </section>
 
+      <section id="it-admins">
+        <h2>9. For IT Admins (Microsoft 365 Approval)</h2>
+        <p>
+          If an employee or student in your Microsoft 365 organization sees a <strong>"Need admin approval"</strong> prompt when signing into
+          <strong>Outlook Calendar Exporter</strong>, your tenant requires administrator consent for delegated Microsoft Graph calendar permissions.
+        </p>
+
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th>Application Name</th>
+              <td>Outlook Calendar Exporter</td>
+            </tr>
+            <tr>
+              <th>Publisher</th>
+              <td>Entropy Management (<a href="mailto:support@entropymanagement.com">support@entropymanagement.com</a>)</td>
+            </tr>
+            <tr>
+              <th>Application (Client) ID</th>
+              <td><code>7e6b717f-9493-49d5-91b6-53ab9117072f</code></td>
+            </tr>
+            <tr>
+              <th>Delegated Permissions (Read-Only)</th>
+              <td><code>Calendars.Read</code>, <code>User.Read</code>, <code>offline_access</code><br /><span style="color:#4a5568;font-size:13px;">No write permissions, no mail/inbox access, no directory-wide access, and no application-level permissions.</span></td>
+            </tr>
+            <tr>
+              <th>Data Flow &amp; Security</th>
+              <td>100% client-side OAuth 2.0 PKCE directly from the user's browser/device to <code>graph.microsoft.com</code>. Zero backend servers; calendar data never leaves the user's device.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>One-Click Admin Consent</h3>
+        <p>
+          A Microsoft Entra Global Administrator or Cloud Application Administrator can review and approve the read-only permissions for your tenant using the official Microsoft admin consent link below:
+        </p>
+        <p>
+          <a class="cta-btn" href="https://login.microsoftonline.com/common/adminconsent?client_id=7e6b717f-9493-49d5-91b6-53ab9117072f" target="_blank" rel="noopener noreferrer">Grant Admin Consent in Microsoft Entra</a>
+        </p>
+        <p style="font-size:13px;color:#4a5568;word-break:break-all;">
+          Direct URL: <code>https://login.microsoftonline.com/common/adminconsent?client_id=7e6b717f-9493-49d5-91b6-53ab9117072f</code>
+        </p>
+        <p style="font-size:14px;color:#4a5568;">
+          <strong>Need to limit access to specific users?</strong> After granting consent, open <strong>Microsoft Entra admin center &rarr; Enterprise applications &rarr; Outlook Calendar Exporter &rarr; Properties</strong>, set <strong>Assignment required?</strong> to <strong>Yes</strong>, and assign only the approved users or security groups.
+        </p>
+      </section>
+
       <section id="updates">
-        <h2>9. Updates &amp; Change Log</h2>
+        <h2>10. Updates &amp; Change Log</h2>
         <p>
           We may update this Privacy Notice from time to time as we add features or launch on new platforms. Any changes will be
           posted on this page with an updated effective date and summary below.
         </p>
         <div class="changelog-entry">
           <div class="changelog-date">2026-12-05</div>
-          <p style="margin:0;">Initial publication of the Privacy Notice for Outlook Calendar Exporter (Chrome, Edge, iOS, and Android) with plain-English summary, zero-server disclosure, payment details, and user rights.</p>
+          <p style="margin:0;">Initial publication of the Privacy Notice for Outlook Calendar Exporter (Chrome, Edge, iOS, and Android), including plain-English summary, zero-server disclosure, payment details, user rights, and the For IT Admins Microsoft 365 approval guide.</p>
         </div>
       </section>
 
       <section id="contact">
-        <h2>10. Contact Us</h2>
+        <h2>11. Contact Us</h2>
         <p>
           If you have any questions about this Privacy Notice, want to exercise your privacy rights, or need help with a refund,
           contact us at:
